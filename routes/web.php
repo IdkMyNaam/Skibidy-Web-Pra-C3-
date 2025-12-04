@@ -13,7 +13,7 @@ Route::get('/dashboard', function () {
 
 Route::get('/teams', function () {
     return view('teams');
-})->middleware(['auth', 'verified'])->name('teams')
+})->middleware(['auth', 'verified'])->name('teams');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

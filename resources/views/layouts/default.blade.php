@@ -14,8 +14,7 @@
 <body class="bg-gray-100 text-gray-900 min-h-screen antialiased">
 
     {{-- Navigation --}}
-    @include('layouts.navigation')
-
+        @include('layouts.navigation')
     {{-- Header --}}
     <header class="bg-white border-b shadow-sm">
         <div class="max-w-7xl mx-auto px-6 py-5">
