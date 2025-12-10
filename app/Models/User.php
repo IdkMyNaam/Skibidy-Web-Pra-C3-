@@ -21,6 +21,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'admin',
+        'team_id'
     ];
 
     /**
@@ -32,6 +34,26 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    public function team()
+    {
+        return $this->belongsTo(Team::class);
+    }
+
+    public function createdTeams()
+    {
+        return $this->hasMany(Team::class, 'creator_id');
+    }
+
+    public function refereedGames()
+    {
+        return $this->hasMany(Game::class, 'referee_id');
+    }
+
+    public function goals()
+    {
+        return $this->hasMany(Goal::class, 'player_id');
+    }
 
     /**
      * Get the attributes that should be cast.
