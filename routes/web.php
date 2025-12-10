@@ -4,6 +4,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Api\MatchController;
+use App\Http\Controllers\Api\ResultController;
+use App\Http\Controllers\Api\GoalController;
+
 use function Symfony\Component\Translation\t;
 
 Route::get('/', function () {
@@ -25,5 +29,10 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::resource('teams', TeamController::class);
+
+
+Route::get('/matches', [MatchController::class, 'index']);
+Route::get('/results', [ResultController::class, 'index']);
+Route::get('/goals', [GoalController::class, 'index']);
 
 require __DIR__.'/auth.php';
