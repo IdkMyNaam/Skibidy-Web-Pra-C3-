@@ -18,11 +18,6 @@
 
         <button type="submit">Create Team</button>
     </form>
-
-    <p class="text-gray-700">
-        This is your homepage content.
-        You can put anything here — tables, components, forms, etc.
-    </p>
 @endsection
 
 @push('scripts')

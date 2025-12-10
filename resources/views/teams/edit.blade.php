@@ -18,17 +18,19 @@
             <input type="text" id="name" name="name" value="{{ $team->name }}" required>
         </div>
 
-        <div>
-            <label for="points">Points:</label>
-            <input type="number" id="points" name="points" value="{{ $team->points }}" required>
-        </div>
+        @auth
+            @if (auth()->user()->is_admin)
+                <div>
+                    <label for="points">Team points:</label>
+                    <input type="number" id="points" name="points" value="{{ $team->points }}" required>
+                </div>
+                @else
+                    <p>Team Points : {{ $team->points }}</p>
+            @endif
+
+        @endauth
 
         <button type="submit">Update Team</button>
-
-    <p class="text-gray-700">
-        This is your homepage content.
-        You can put anything here — tables, components, forms, etc.
-    </p>
 @endsection
 
 @push('scripts')
