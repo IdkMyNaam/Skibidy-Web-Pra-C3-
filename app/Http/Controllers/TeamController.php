@@ -12,7 +12,9 @@ class TeamController extends Controller
      */
     public function index()
     {
-        $teams = Team::all();
+        $teams = Team::with('creator')
+            ->orderBy('points', 'desc')  // Sort by points, highest first
+            ->get();
         return view('teams.index')->with('teams', $teams);
     }
 
@@ -28,16 +30,21 @@ class TeamController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        Team::create
-    ([
-        'name' => $request->input('name'),
+{
+    // Add validation
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+    ]);
+
+    // Create the team
+    Team::create([
+        'name' => $validated['name'],
         'points' => 0,
         'creator_id' => auth()->id()
     ]);
-        return redirect()->route('teams.index');
-    }
 
+    return redirect()->route('teams.index')->with('success', 'Team created successfully!');
+}
     /**
      * Display the specified resource.
      */

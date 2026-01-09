@@ -17,7 +17,7 @@ return new class extends Migration {
 
             $table->string('field');
             $table->unsignedBigInteger('referee_id');
-            $table->string('time');
+            $table->dateTime('time');
 
             $table->foreign('team1_id')->references('id')->on('teams')->cascadeOnDelete();
             $table->foreign('team2_id')->references('id')->on('teams')->cascadeOnDelete();

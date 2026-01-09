@@ -9,11 +9,11 @@ class Team extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'name',
-        'points',
-        'creator_id'
-    ];
+   protected $fillable = [
+    'name',
+    'points',
+    'creator_id'
+];
 
     public function creator()
     {
